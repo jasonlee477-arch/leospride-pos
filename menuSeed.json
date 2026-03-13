@@ -1,63 +1,297 @@
 [
-{"name":"Aloo Tikki Burger","category":"Burgers","price":60,"available":true,"image":"/images/menu/aloo-tikki-burger.png"},
-{"name":"Veg Surprise Burger","category":"Burgers","price":80,"available":true,"image":"/images/menu/aloo-tikki-burger.png"},
-{"name":"Chilli Lava Burger","category":"Burgers","price":100,"available":true,"image":"/images/menu/aloo-tikki-burger.png"},
-{"name":"Crunchy Corn Burger","category":"Burgers","price":100,"available":true,"image":"/images/menu/aloo-tikki-burger.png"},
-{"name":"Premium Paneer Burger","category":"Burgers","price":100,"available":true,"image":"/images/menu/aloo-tikki-burger.png"},
-{"name":"Maha Veggie Burger","category":"Burgers","price":120,"available":true,"image":"/images/menu/aloo-tikki-burger.png"},
+{
+"name": "Crispy Chicken Burger",
+"price": 100,
+"category": "Burgers",
+"image": "/images/menu/chicken-burger.jpg"
+},
+{
+"name": "Grill Chicken Sandwich",
+"price": 100,
+"category": "Burgers",
+"image": "/images/menu/grill-sandwich.jpg"
+},
 
-{"name":"Margherita Pizza","category":"Pizzas","price":180,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Veggie Delight Pizza","category":"Pizzas","price":240,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Paneer Tikka Pizza","category":"Pizzas","price":280,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Deluxe Veggie Pizza","category":"Pizzas","price":280,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Mushroom Delight Pizza","category":"Pizzas","price":280,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Veg Extravaganza Pizza","category":"Pizzas","price":280,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Pocket Pizza","category":"Pizzas","price":120,"available":true,"image":"/images/menu/pizza.jpg"},
+{
+"name": "Fish Finger",
+"price": 180,
+"category": "Fish",
+"image": "/images/menu/fish-finger.jpg"
+},
+{
+"name": "Fish Chips",
+"price": 200,
+"category": "Fish",
+"image": "/images/menu/fish-chips.jpg"
+},
 
-{"name":"Strawberry Shake","category":"Shakes","price":100,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Oreo Shake","category":"Shakes","price":100,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"KitKat Shake","category":"Shakes","price":100,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Vanilla Shake","category":"Shakes","price":100,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Chocolate Shake","category":"Shakes","price":100,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Mango Shake","category":"Shakes","price":100,"available":true,"image":"/images/menu/milkshake.jpg"},
+{
+"name": "Cheese Burst Pizza (Large)",
+"price": 500,
+"category": "Pizzas",
+"image": "/images/menu/cheese-pizza.jpg"
+},
+{
+"name": "Cheese Burst Pizza (Medium)",
+"price": 400,
+"category": "Pizzas",
+"image": "/images/menu/cheese-pizza.jpg"
+},
+{
+"name": "Cheese Burst Pizza (Small)",
+"price": 210,
+"category": "Pizzas",
+"image": "/images/menu/cheese-pizza.jpg"
+},
 
-{"name":"Cold Coffee","category":"Beverages","price":80,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Coffee Frappe","category":"Beverages","price":100,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Dark Frappe","category":"Beverages","price":100,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Hazelnut Frappe","category":"Beverages","price":100,"available":true,"image":"/images/menu/milkshake.jpg"},
+{
+"name": "Sweet Corn Pizza (Large)",
+"price": 400,
+"category": "Pizzas",
+"image": "/images/menu/corn-pizza.jpg"
+},
+{
+"name": "Sweet Corn Pizza (Medium)",
+"price": 330,
+"category": "Pizzas",
+"image": "/images/menu/corn-pizza.jpg"
+},
+{
+"name": "Sweet Corn Pizza (Small)",
+"price": 160,
+"category": "Pizzas",
+"image": "/images/menu/corn-pizza.jpg"
+},
 
-{"name":"Ice Tea","category":"Mocktails","price":60,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Fresh Lime Soda","category":"Mocktails","price":60,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Mojito","category":"Mocktails","price":80,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Strawberry Blast","category":"Mocktails","price":80,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Mango Delight","category":"Mocktails","price":80,"available":true,"image":"/images/menu/milkshake.jpg"},
+{
+"name": "Mom's Favourite Pizza (Large)",
+"price": 480,
+"category": "Pizzas",
+"image": "/images/menu/pizza.jpg"
+},
+{
+"name": "Mom's Favourite Pizza (Medium)",
+"price": 380,
+"category": "Pizzas",
+"image": "/images/menu/pizza.jpg"
+},
+{
+"name": "Mom's Favourite Pizza (Small)",
+"price": 180,
+"category": "Pizzas",
+"image": "/images/menu/pizza.jpg"
+},
 
-{"name":"Veg Classic Momos","category":"Momos","price":70,"available":true,"image":"/images/menu/veg-momo.jpg"},
-{"name":"Paneer Momos","category":"Momos","price":120,"available":true,"image":"/images/menu/veg-momo.jpg"},
-{"name":"Veg Classic Momos Kurkure","category":"Momos","price":100,"available":true,"image":"/images/menu/veg-momo.jpg"},
-{"name":"Paneer Momos Kurkure","category":"Momos","price":140,"available":true,"image":"/images/menu/veg-momo.jpg"},
-{"name":"Veg Tandoori Momos","category":"Momos","price":120,"available":true,"image":"/images/menu/veg-momo.jpg"},
-{"name":"Paneer Tandoori Momos","category":"Momos","price":140,"available":true,"image":"/images/menu/veg-momo.jpg"},
+{
+"name": "Plain Cheese Pizza (Large)",
+"price": 350,
+"category": "Pizzas",
+"image": "/images/menu/plain-pizza.jpg"
+},
+{
+"name": "Plain Cheese Pizza (Medium)",
+"price": 200,
+"category": "Pizzas",
+"image": "/images/menu/plain-pizza.jpg"
+},
+{
+"name": "Plain Cheese Pizza (Small)",
+"price": 100,
+"category": "Pizzas",
+"image": "/images/menu/plain-pizza.jpg"
+},
 
-{"name":"Chilli Potatoes","category":"Starters","price":80,"available":true,"image":"/images/menu/fries.jpg"},
-{"name":"Honey Chilli Potatoes","category":"Starters","price":100,"available":true,"image":"/images/menu/fries.jpg"},
-{"name":"Veg Manchurian Dry","category":"Starters","price":100,"available":true,"image":"/images/menu/fries.jpg"},
-{"name":"Mushroom Chilli Pepper","category":"Starters","price":130,"available":true,"image":"/images/menu/fries.jpg"},
-{"name":"Chilli Paneer Dry","category":"Starters","price":150,"available":true,"image":"/images/menu/fries.jpg"},
+{
+"name": "Simple Veg Pizza (Large)",
+"price": 430,
+"category": "Pizzas",
+"image": "/images/menu/veg-pizza.jpg"
+},
+{
+"name": "Simple Veg Pizza (Medium)",
+"price": 300,
+"category": "Pizzas",
+"image": "/images/menu/veg-pizza.jpg"
+},
+{
+"name": "Simple Veg Pizza (Small)",
+"price": 130,
+"category": "Pizzas",
+"image": "/images/menu/veg-pizza.jpg"
+},
 
-{"name":"Veg Grilled Sandwich","category":"Sandwiches","price":90,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Paneer Tikka Sandwich","category":"Sandwiches","price":100,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Italian Veg Sandwich","category":"Sandwiches","price":100,"available":true,"image":"/images/menu/pizza.jpg"},
+{
+"name": "Garden Fresh Pizza (Large)",
+"price": 500,
+"category": "Pizzas",
+"image": "/images/menu/garden-pizza.jpg"
+},
+{
+"name": "Garden Fresh Pizza (Medium)",
+"price": 400,
+"category": "Pizzas",
+"image": "/images/menu/garden-pizza.jpg"
+},
+{
+"name": "Garden Fresh Pizza (Small)",
+"price": 200,
+"category": "Pizzas",
+"image": "/images/menu/garden-pizza.jpg"
+},
 
-{"name":"Crispy Paneer Wrap","category":"Wraps","price":150,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Kaladi Roll","category":"Wraps","price":150,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Kaladi Kulcha","category":"Wraps","price":70,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Paneer Pops","category":"Wraps","price":120,"available":true,"image":"/images/menu/pizza.jpg"},
-{"name":"Garlic Bread","category":"Wraps","price":100,"available":true,"image":"/images/menu/pizza.jpg"},
+{
+"name": "Chicken Blast Pizza (Large)",
+"price": 500,
+"category": "Pizzas",
+"image": "/images/menu/chicken-pizza.jpg"
+},
+{
+"name": "Chicken Blast Pizza (Medium)",
+"price": 330,
+"category": "Pizzas",
+"image": "/images/menu/chicken-pizza.jpg"
+},
+{
+"name": "Chicken Blast Pizza (Small)",
+"price": 200,
+"category": "Pizzas",
+"image": "/images/menu/chicken-pizza.jpg"
+},
 
-{"name":"French Fries Salted","category":"Fries","price":80,"available":true,"image":"/images/menu/fries.jpg"},
-{"name":"French Fries Peri Peri","category":"Fries","price":100,"available":true,"image":"/images/menu/fries.jpg"},
+{
+"name": "Barbecue Chicken Pizza (Large)",
+"price": 600,
+"category": "Pizzas",
+"image": "/images/menu/bbq-pizza.jpg"
+},
+{
+"name": "Barbecue Chicken Pizza (Medium)",
+"price": 490,
+"category": "Pizzas",
+"image": "/images/menu/bbq-pizza.jpg"
+},
+{
+"name": "Barbecue Chicken Pizza (Small)",
+"price": 280,
+"category": "Pizzas",
+"image": "/images/menu/bbq-pizza.jpg"
+},
 
-{"name":"Hot Chocolate Fudge","category":"Dessert","price":140,"available":true,"image":"/images/menu/milkshake.jpg"},
-{"name":"Fruit Sundae","category":"Dessert","price":140,"available":true,"image":"/images/menu/milkshake.jpg"}
+{
+"name": "Roast Chicken Pizza (Large)",
+"price": 460,
+"category": "Pizzas",
+"image": "/images/menu/roast-pizza.jpg"
+},
+{
+"name": "Roast Chicken Pizza (Medium)",
+"price": 320,
+"category": "Pizzas",
+"image": "/images/menu/roast-pizza.jpg"
+},
+{
+"name": "Roast Chicken Pizza (Small)",
+"price": 180,
+"category": "Pizzas",
+"image": "/images/menu/roast-pizza.jpg"
+},
+
+{
+"name": "Veg Steam Momos",
+"price": 60,
+"category": "Momos",
+"image": "/images/menu/momos.jpg"
+},
+{
+"name": "Veg Fry Momos",
+"price": 70,
+"category": "Momos",
+"image": "/images/menu/momos.jpg"
+},
+{
+"name": "Chicken Steam Momos",
+"price": 80,
+"category": "Momos",
+"image": "/images/menu/momos.jpg"
+},
+{
+"name": "Chicken Fry Momos",
+"price": 90,
+"category": "Momos",
+"image": "/images/menu/momos.jpg"
+},
+
+{
+"name": "Cappuccino",
+"price": 50,
+"category": "Coffee",
+"image": "/images/menu/cappuccino.jpg"
+},
+{
+"name": "Coffee",
+"price": 30,
+"category": "Coffee",
+"image": "/images/menu/coffee.jpg"
+},
+{
+"name": "Cold Coffee",
+"price": 60,
+"category": "Coffee",
+"image": "/images/menu/cold-coffee.jpg"
+},
+{
+"name": "Lemon Tea",
+"price": 30,
+"category": "Coffee",
+"image": "/images/menu/lemon-tea.jpg"
+},
+
+{
+"name": "Banana Shake Large",
+"price": 90,
+"category": "Shakes",
+"image": "/images/menu/shake.jpg"
+},
+{
+"name": "Banana Shake Medium",
+"price": 70,
+"category": "Shakes",
+"image": "/images/menu/shake.jpg"
+},
+{
+"name": "Blueberry Shake Large",
+"price": 80,
+"category": "Shakes",
+"image": "/images/menu/shake.jpg"
+},
+{
+"name": "Blueberry Shake Medium",
+"price": 60,
+"category": "Shakes",
+"image": "/images/menu/shake.jpg"
+},
+{
+"name": "Butter Scotch Shake Large",
+"price": 80,
+"category": "Shakes",
+"image": "/images/menu/shake.jpg"
+},
+{
+"name": "Butter Scotch Shake Medium",
+"price": 60,
+"category": "Shakes",
+"image": "/images/menu/shake.jpg"
+},
+{
+"name": "Strawberry Shake Large",
+"price": 80,
+"category": "Shakes",
+"image": "/images/menu/shake.jpg"
+},
+{
+"name": "Strawberry Shake Medium",
+"price": 60,
+"category": "Shakes",
+"image": "/images/menu/shake.jpg"
+}
 ]

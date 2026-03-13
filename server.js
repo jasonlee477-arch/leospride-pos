@@ -20,7 +20,7 @@ app.use(express.static("public"));
 /* ================= MONGODB ================= */
 
 mongoose.connect(
-  "mongodb+srv://jasonlee477_db_user:Firstproject-2026@cluster0.lhdovlw.mongodb.net/hungryhop?retryWrites=true&w=majority"
+"mongodb+srv://jasonlee477_db_user:Firstproject-2026@cluster0.lhdovlw.mongodb.net/leospride?retryWrites=true&w=majority"
 )
 .then(()=>console.log("✅ MongoDB Atlas Connected"))
 .catch(err=>console.log("Mongo Error:",err));
@@ -205,6 +205,6 @@ res.status(500).json({error:err.message})
 
 server.listen(PORT, ()=>{
 
-console.log(`🚀 Server running at http://localhost:${PORT}`)
+console.log(`🚀 Leo's Pride Café POS running at http://localhost:${PORT}`)
 
 })
