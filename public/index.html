@@ -3,381 +3,945 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leo's Pride Café POS</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-
+<title>Leo's Pride Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-
 :root{
---yellow:#FFB800;
---yellow-dark:#e6a600;
---bg:#0f0f0f;
---card:#1a1a1a;
---border:#2a2a2a;
---text:#f0f0f0;
---muted:#888;
---green:#22c55e;
---red:#ef4444;
+  --ink:#0b0b0f;
+  --ink2:#12121a;
+  --ink3:#1a1a28;
+  --ink4:#212135;
+  --cream:#f5f0e8;
+  --cream2:#e8e0d0;
+  --gold:#d4a843;
+  --gold2:#e8c06a;
+  --gold3:#f2d898;
+  --goldglow:rgba(212,168,67,0.18);
+  --goldline:rgba(212,168,67,0.22);
+  --goldline2:rgba(212,168,67,0.1);
+  --text:#ede8dd;
+  --dim:#8a8070;
+  --dim2:#b5aa98;
+  --emerald:#1e7a52;
+  --ruby:#9b2335;
+  --r: 3px;
 }
-
-*{margin:0;padding:0;box-sizing:border-box}
-
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
 body{
-background:var(--bg);
-color:var(--text);
-font-family:'Nunito',sans-serif;
+  background:var(--ink);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  min-height:100vh;
+  overflow-x:hidden;
 }
-
-/* HEADER */
-
-.header{
-background:#0a0a0a;
-padding:14px 24px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid var(--border);
+/* subtle noise grain */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
 }
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--goldline);border-radius:2px;}
 
-.logo-text{
-font-family:'Bebas Neue';
-font-size:24px;
-color:var(--yellow);
-letter-spacing:2px;
+/* ══ HEADER ══ */
+.hdr{
+  position:sticky;top:0;z-index:200;
+  height:58px;
+  background:rgba(11,11,15,0.96);
+  border-bottom:1px solid var(--goldline);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  display:flex;align-items:center;
+  padding:0 22px;
+  gap:14px;
+  justify-content:space-between;
 }
+.hdr-brand{display:flex;align-items:center;gap:12px;}
+.hdr-medallion{
+  width:34px;height:34px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  overflow:hidden;
+  background:var(--ink3);
+  flex-shrink:0;
+  box-shadow:0 0 12px var(--goldglow);
+}
+.hdr-medallion img{width:100%;height:100%;object-fit:cover;display:block;}
+.hdr-title{
+  font-family:'Playfair Display',serif;
+  font-size:17px;font-weight:700;
+  color:var(--gold2);
+  letter-spacing:.5px;
+  line-height:1;
+}
+.hdr-city{
+  font-size:9px;font-weight:400;
+  color:var(--dim);letter-spacing:2.5px;
+  text-transform:uppercase;margin-top:3px;
+}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.hdr-search-wrap{display:none;position:relative;}
+.hdr-search{
+  background:var(--ink3);
+  border:1px solid var(--goldline);
+  color:var(--text);
+  border-radius:var(--r);
+  padding:7px 14px;
+  font-size:12px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  outline:none;
+  width:210px;
+  transition:border-color .25s,box-shadow .25s;
+}
+.hdr-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldglow);}
+.hdr-search::placeholder{color:var(--dim);}
+.badge-open{
+  border:1px solid rgba(30,122,82,.5);
+  color:#3dba7e;
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;
+  padding:4px 11px;border-radius:20px;
+  display:flex;align-items:center;gap:5px;
+}
+.badge-open::before{
+  content:'';width:5px;height:5px;
+  background:#3dba7e;border-radius:50%;
+  animation:pulse 2.2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 
-/* HERO */
-
+/* ══ HERO CREST ══ */
 .hero{
-position:relative;
-height:260px;
-overflow:hidden;
+  display:flex;flex-direction:column;
+  align-items:center;
+  padding:44px 20px 32px;
+  text-align:center;
+  border-bottom:1px solid var(--goldline);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -5%,rgba(212,168,67,0.1) 0%,transparent 65%),
+    var(--ink);
+  position:relative;overflow:hidden;
+}
+/* top rule drop */
+.hero::before{
+  content:'';
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:1px;height:44px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  opacity:.6;
+}
+/* decorative corner marks */
+.hero::after{
+  content:'';
+  position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  width:60px;height:1px;
+  background:var(--gold);
+  opacity:.4;
+}
+.crest-outer{
+  position:relative;
+  width:108px;height:108px;
+  margin-bottom:22px;
+  animation:riseIn .9s cubic-bezier(.22,1,.36,1) both;
+}
+.crest-outer::before{
+  content:'';
+  position:absolute;inset:-8px;
+  border-radius:50%;
+  border:1px solid var(--goldline2);
+  animation:slowSpin 30s linear infinite;
+}
+.crest-outer::after{
+  content:'';
+  position:absolute;inset:-4px;
+  border-radius:50%;
+  border:1px dashed var(--goldline);
+}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+.crest-img{
+  width:100%;height:100%;
+  border-radius:50%;
+  border:1.5px solid var(--gold);
+  overflow:hidden;
+  background:var(--ink3);
+  box-shadow:
+    0 0 0 4px var(--goldglow),
+    0 20px 60px rgba(0,0,0,.6),
+    0 0 40px rgba(212,168,67,.12);
+}
+.crest-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:34px;font-weight:900;
+  color:var(--cream);
+  letter-spacing:1px;
+  line-height:1.05;
+  animation:riseIn .85s cubic-bezier(.22,1,.36,1) .1s both;
+}
+.hero-name em{
+  color:var(--gold2);
+  font-style:italic;
+}
+.hero-ornament{
+  display:flex;align-items:center;gap:10px;
+  margin:14px 0 10px;
+  animation:riseIn .9s ease .18s both;
+}
+.hero-ornament span{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--dim2);
+  letter-spacing:1px;
+}
+.hero-line{flex:1;max-width:50px;height:1px;background:linear-gradient(to right,transparent,var(--gold));}
+.hero-line.rev{background:linear-gradient(to left,transparent,var(--gold));}
+.hero-loc{
+  font-size:10px;font-weight:400;
+  color:var(--dim);letter-spacing:2.5px;
+  text-transform:uppercase;
+  animation:riseIn .9s ease .25s both;
 }
 
-.hero img{
-width:100%;
-height:100%;
-object-fit:cover;
+/* ══ MOBILE SEARCH ══ */
+.m-search{padding:14px 18px 6px;}
+.m-search input{
+  width:100%;
+  background:var(--ink2);
+  border:1px solid var(--goldline);
+  color:var(--text);
+  border-radius:var(--r);
+  padding:11px 15px;
+  font-size:13px;font-weight:300;
+  font-family:'DM Sans',sans-serif;
+  outline:none;
+  transition:border-color .25s,box-shadow .25s;
 }
+.m-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldglow);}
+.m-search input::placeholder{color:var(--dim);}
 
-.hero-overlay{
-position:absolute;
-inset:0;
-background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);
+/* ══ CATEGORY RAIL ══ */
+.cat-rail{
+  position:sticky;top:58px;z-index:100;
+  background:rgba(11,11,15,0.96);
+  border-bottom:1px solid var(--goldline);
+  padding:10px 18px;
+  backdrop-filter:blur(14px);
 }
-
-.hero-content{
-position:absolute;
-bottom:0;
-padding:20px;
+.cat-inner{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.cat-inner::-webkit-scrollbar{display:none;}
+.cat-pill{
+  background:transparent;
+  color:var(--dim2);
+  border:1px solid var(--goldline);
+  padding:6px 16px;
+  border-radius:1px;
+  font-size:10px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  white-space:nowrap;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:all .2s;flex-shrink:0;
 }
+.cat-pill:hover{border-color:var(--gold);color:var(--gold2);}
+.cat-pill.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500;}
 
-.hero-title{
-font-family:'Bebas Neue';
-font-size:40px;
-letter-spacing:3px;
+/* ══ PAGE BODY ══ */
+.body-wrap{display:block;padding-bottom:85px;}
+
+/* ══ MENU SECTION ══ */
+.menu-section{padding:20px 18px 10px;}
+.menu-eyebrow{
+  font-family:'Playfair Display',serif;
+  font-size:11px;font-style:italic;
+  color:var(--dim2);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:4px;
 }
-
-.hero-sub{
-font-size:12px;
-color:#ccc;
-margin-top:4px;
+.menu-heading{
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:700;
+  color:var(--cream);
+  letter-spacing:.3px;
+  margin-bottom:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--goldline2);
+  display:flex;justify-content:space-between;align-items:flex-end;
 }
-
-/* SEARCH */
-
-.search-wrap{
-padding:14px 16px;
+.menu-heading-ct{
+  font-size:11px;font-weight:300;font-family:'DM Sans',sans-serif;
+  color:var(--dim);letter-spacing:1px;padding-bottom:3px;
 }
+.menu-grid{display:grid;grid-template-columns:1fr;gap:10px;}
 
-.search-input{
-width:100%;
-background:var(--card);
-border:1px solid var(--border);
-color:var(--text);
-padding:12px;
-border-radius:10px;
+/* ══ CARDS ══ */
+.card{
+  background:var(--ink2);
+  border:1px solid var(--goldline);
+  border-radius:var(--r);
+  display:flex;
+  overflow:hidden;
+  transition:border-color .3s,background .3s,transform .25s,box-shadow .3s;
+  animation:riseIn .35s ease both;
 }
-
-/* CATEGORY */
-
-.cat-wrap{
-padding:10px 16px;
-display:flex;
-gap:8px;
-overflow-x:auto;
+.card:hover{
+  border-color:rgba(212,168,67,.5);
+  background:var(--ink3);
+  transform:translateY(-1px);
+  box-shadow:0 8px 30px rgba(0,0,0,.4),0 0 20px var(--goldglow);
 }
-
-.cat-btn{
-background:var(--card);
-border:1px solid var(--border);
-padding:8px 16px;
-border-radius:20px;
-color:var(--muted);
-cursor:pointer;
+.card-thumb{
+  width:105px;flex-shrink:0;
+  overflow:hidden;position:relative;
+  background:var(--ink3);
 }
-
-.cat-btn.active{
-background:var(--yellow);
-color:#000;
+.card-thumb img{
+  width:100%;height:100%;
+  object-fit:cover;display:block;
+  transition:transform .5s ease;
 }
-
-/* MENU */
-
-.menu-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-padding:16px;
+.card:hover .card-thumb img{transform:scale(1.07);}
+.card-body{
+  flex:1;padding:13px 14px;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  min-height:100px;
 }
-
-.menu-card{
-background:var(--card);
-border-radius:12px;
-overflow:hidden;
-border:1px solid var(--border);
+.card-name{
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:500;
+  color:var(--cream);
+  letter-spacing:.2px;line-height:1.25;
+  margin-bottom:4px;
 }
-
-.menu-card img{
-width:100%;
-height:120px;
-object-fit:cover;
+.card-desc{
+  font-size:11px;font-weight:300;
+  color:var(--dim);
+  line-height:1.6;
+  letter-spacing:.15px;
 }
-
-.menu-info{
-padding:10px;
+.card-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:10px;
 }
-
-.menu-name{
-font-weight:700;
-font-size:13px;
+.card-price{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;
+  color:var(--gold2);
+  letter-spacing:.3px;
 }
-
-.menu-price{
-color:var(--yellow);
-font-weight:800;
+.card-price sup{
+  font-size:11px;font-weight:400;
+  font-family:'DM Sans',sans-serif;
+  color:var(--dim2);
+  margin-right:1px;
+  vertical-align:super;
 }
-
+.card-controls{display:flex;align-items:center;gap:6px;}
+.qty-row{display:flex;align-items:center;gap:5px;}
+.qb{
+  background:var(--ink4);color:var(--dim2);
+  border:1px solid var(--goldline);
+  border-radius:2px;
+  width:22px;height:22px;
+  font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+  font-family:'DM Sans',sans-serif;
+}
+.qb:hover{border-color:var(--gold);color:var(--gold);}
+.qn{font-size:12px;min-width:14px;text-align:center;color:var(--text);}
 .add-btn{
-background:var(--yellow);
-border:none;
-width:28px;
-height:28px;
-border-radius:8px;
-cursor:pointer;
+  width:30px;height:30px;
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  border-radius:2px;
+  font-size:18px;font-weight:300;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;flex-shrink:0;
+  font-family:'Playfair Display',serif;
+}
+.add-btn:hover{background:var(--gold);color:var(--ink);}
+.add-btn.added{
+  background:var(--emerald);
+  border-color:var(--emerald);
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.5px;
+}
+.add-btn:active{transform:scale(.88);}
+
+/* ══ LOADING / EMPTY ══ */
+.loader-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:54px 20px;grid-column:span 1;}
+.loader-ring{
+  width:32px;height:32px;
+  border:1.5px solid var(--goldline);
+  border-top-color:var(--gold);
+  border-radius:50%;
+  animation:spin .9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-txt{font-size:11px;color:var(--dim);letter-spacing:2px;text-transform:uppercase;}
+.empty-box{
+  text-align:center;padding:50px 20px;color:var(--dim);
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+  line-height:2.5;
 }
 
-/* FOOTER */
+/* ══ MOBILE CART BAR ══ */
+#mCartBar{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--gold);
+  padding:13px 22px;z-index:400;
+  border-top:1px solid var(--gold2);
+  animation:slideUp .25s ease both;
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mcb-inner{
+  display:flex;justify-content:space-between;
+  align-items:center;max-width:500px;margin:0 auto;
+}
+.mcb-info{}
+.mcb-lbl{font-size:9px;color:var(--ink);opacity:.55;letter-spacing:2px;text-transform:uppercase;}
+.mcb-total{
+  font-family:'Playfair Display',serif;
+  font-size:21px;font-weight:700;color:var(--ink);
+}
+.mcb-btn{
+  background:var(--ink);color:var(--gold);
+  border:none;
+  padding:10px 20px;border-radius:2px;
+  font-size:10px;font-weight:500;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  letter-spacing:2px;text-transform:uppercase;
+  transition:opacity .15s;
+}
+.mcb-btn:active{opacity:.8;}
 
+/* ══ DESKTOP CART PANEL ══ */
+.d-cart{display:none;}
+.dc-title{
+  font-family:'Playfair Display',serif;
+  font-size:17px;font-weight:700;
+  color:var(--gold2);
+  letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--goldline);
+}
+.dc-empty{
+  color:var(--dim);font-size:11px;
+  text-align:center;padding:32px 10px;
+  line-height:2.2;letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+#dcList{flex:1;overflow-y:auto;}
+.dci{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;
+  padding:11px 0;
+  border-bottom:1px solid rgba(212,168,67,.08);
+  gap:8px;
+}
+.dci-name{
+  font-size:12px;font-weight:400;
+  color:var(--text);margin-bottom:6px;
+  letter-spacing:.2px;
+}
+.dci-ctrl{display:flex;align-items:center;gap:5px;}
+.dci-price{
+  font-family:'Playfair Display',serif;
+  font-size:15px;font-weight:600;
+  color:var(--gold2);white-space:nowrap;
+}
+.dcqb{
+  background:var(--ink4);color:var(--dim2);
+  border:1px solid var(--goldline);
+  border-radius:2px;width:18px;height:18px;
+  font-size:11px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.dcqb:hover{border-color:var(--gold);color:var(--gold);}
+.dcqty{font-size:11px;min-width:13px;text-align:center;}
+.dc-rm{
+  background:none;border:none;
+  color:var(--dim);cursor:pointer;
+  font-size:13px;padding:0 1px;
+  transition:color .15s;
+}
+.dc-rm:hover{color:var(--ruby);}
+.dc-footer{
+  border-top:1px solid var(--goldline);
+  padding-top:14px;margin-top:10px;
+}
+.dc-total-row{
+  display:flex;justify-content:space-between;
+  align-items:baseline;margin-bottom:14px;
+}
+.dc-total-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dim2);}
+.dc-total-amt{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:700;color:var(--gold2);
+}
+.po-btn{
+  background:var(--gold);color:var(--ink);
+  border:none;width:100%;padding:13px;border-radius:2px;
+  font-size:10px;font-weight:500;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  letter-spacing:3px;text-transform:uppercase;
+  transition:background .2s,transform .1s;
+}
+.po-btn:hover{background:var(--gold2);}
+.po-btn:active{transform:scale(.98);}
+
+/* ══ TOAST ══ */
+#toast{
+  position:fixed;z-index:500;
+  bottom:96px;left:50%;transform:translateX(-50%);
+  background:var(--ink3);
+  border:1px solid var(--gold);
+  color:var(--gold3);
+  padding:9px 22px;border-radius:2px;
+  font-size:10px;font-weight:400;
+  letter-spacing:2px;text-transform:uppercase;
+  display:none;white-space:nowrap;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+}
+
+/* ══ DIVIDER ORNAMENT ══ */
+.ornament-row{
+  display:flex;align-items:center;
+  gap:10px;padding:0 18px 6px;
+  opacity:.35;
+}
+.ornament-row::before,.ornament-row::after{
+  content:'';flex:1;height:1px;
+  background:var(--goldline);
+}
+.ornament-sym{font-size:10px;color:var(--gold);letter-spacing:3px;}
+
+/* ══ FOOTER ══ */
 .footer{
-background:#111;
-padding:30px;
-text-align:center;
+  background:var(--ink2);
+  border-top:1px solid var(--goldline);
+  padding:38px 20px 26px;
+  margin-top:20px;
 }
-
-.footer-title{
-font-family:'Bebas Neue';
-font-size:20px;
-color:var(--yellow);
+.ft-crest{
+  display:flex;flex-direction:column;
+  align-items:center;text-align:center;
+  margin-bottom:24px;padding-bottom:24px;
+  border-bottom:1px solid var(--goldline2);
 }
-
-.footer-addr{
-color:#aaa;
-font-size:13px;
-margin-top:10px;
+.ft-logo{
+  width:56px;height:56px;border-radius:50%;
+  border:1px solid var(--gold);overflow:hidden;
+  background:var(--ink3);margin-bottom:12px;
+  box-shadow:0 0 20px var(--goldglow);
 }
-
-.footer-credit{
-margin-top:16px;
-font-size:12px;
-color:#555;
+.ft-logo img{width:100%;height:100%;object-fit:cover;}
+.ft-name{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;
+  color:var(--gold2);letter-spacing:1px;margin-bottom:2px;
 }
-
-.footer-credit span{
-color:var(--yellow);
-font-weight:bold;
+.ft-italic{
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:12px;color:var(--dim2);
 }
+.ft-info{
+  font-size:12px;font-weight:300;
+  color:var(--dim);line-height:2.2;
+  text-align:center;margin-bottom:18px;
+  letter-spacing:.3px;
+}
+.ft-info strong{color:var(--dim2);font-weight:400;}
+.ft-map-wrap{
+  border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--goldline);margin-bottom:0;
+}
+.ft-credit{
+  margin-top:20px;
+  font-size:10px;font-weight:300;
+  color:var(--dim);text-align:center;
+  letter-spacing:2px;text-transform:uppercase;line-height:2;
+}
+.ft-credit span{color:var(--gold2);font-weight:400;}
 
+/* ══ ANIMATION ══ */
+@keyframes riseIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ════════════════════════
+   DESKTOP 768px+
+════════════════════════ */
+@media(min-width:768px){
+  body{padding-bottom:0;}
+  .hdr{padding:0 40px;height:62px;}
+  .hdr-search-wrap{display:block;}
+  .hdr-title{font-size:19px;}
+  .hero{
+    flex-direction:row;
+    text-align:left;
+    padding:48px 40px 38px;
+    gap:30px;
+  }
+  .hero::before{display:none;}
+  .crest-outer{
+    width:90px;height:90px;
+    margin-bottom:0;flex-shrink:0;
+  }
+  .hero-name{font-size:38px;}
+  .hero-ornament{margin:12px 0 8px;}
+  .hero-line{max-width:40px;}
+  .m-search{display:none;}
+  .cat-rail{top:62px;padding:12px 40px;}
+  .body-wrap{
+    display:grid;
+    grid-template-columns:1fr 300px;
+    align-items:start;
+    padding-bottom:0;
+  }
+  .menu-section{padding:26px 40px 30px;}
+  .menu-grid{grid-template-columns:1fr 1fr;gap:12px;}
+  .card-thumb{width:115px;}
+  .ornament-row{padding:0 40px 6px;}
+  #mCartBar{display:none!important;}
+  #toast{bottom:22px;}
+  .d-cart{
+    display:flex;flex-direction:column;
+    background:var(--ink2);
+    border-left:1px solid var(--goldline);
+    position:sticky;top:62px;
+    height:calc(100vh - 62px);
+    overflow-y:auto;padding:22px 18px;
+  }
+  .footer{padding:44px 40px 28px;}
+  .ft-map-wrap iframe{height:240px;}
+}
+@media(min-width:1100px){
+  .menu-grid{grid-template-columns:1fr 1fr 1fr;}
+  .body-wrap{grid-template-columns:1fr 340px;}
+}
 </style>
 </head>
-
 <body>
 
-<header class="header">
-<div class="logo-text">Leo's Pride Café POS</div>
+<!-- ══ HEADER ══ -->
+<header class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-medallion">
+      <img src="/images/logo.png" alt="Leo's" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <div class="hdr-title">Leo's Pride Café</div>
+      <div class="hdr-city">Gool Ramban · Jammu</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-search-wrap">
+      <input class="hdr-search" type="text" placeholder="Search the menu…" onkeyup="searchMenu(this.value)">
+    </div>
+    <div class="badge-open">Open</div>
+  </div>
 </header>
 
-<!-- HERO -->
+<!-- ══ HERO CREST ══ -->
+<section class="hero">
+  <div class="crest-outer">
+    <div class="crest-img">
+      <img src="/images/logo.png" alt="Leo's Pride" onerror="this.parentElement.style.background='var(--ink4)'">
+    </div>
+  </div>
+  <div>
+    <div class="hero-name">Leo's Pride <em>Café</em></div>
+    <div class="hero-ornament">
+      <div class="hero-line rev"></div>
+      <span>Fine Dining · Gool Ramban</span>
+      <div class="hero-line"></div>
+    </div>
+    <div class="hero-loc">📍 Gool Ramban, Jammu &amp; Kashmir</div>
+  </div>
+</section>
 
-<div class="hero">
-
-<img src="/images/logo.png">
-
-<div class="hero-overlay"></div>
-
-<div class="hero-content">
-<div class="hero-title">LEO'S PRIDE CAFE</div>
-<div class="hero-sub">📍 Gool Ramban, Jammu</div>
+<!-- ══ MOBILE SEARCH ══ -->
+<div class="m-search">
+  <input type="text" placeholder="Search dishes, drinks…" onkeyup="searchMenu(this.value)">
 </div>
 
-</div>
+<!-- ══ CATEGORY RAIL ══ -->
+<nav class="cat-rail">
+  <div class="cat-inner" id="catBar"></div>
+</nav>
 
-<!-- SEARCH -->
+<!-- ══ BODY ══ -->
+<div class="body-wrap">
 
-<div class="search-wrap">
-<input class="search-input"
-type="text"
-placeholder="Search pizza, burgers, shakes..."
-onkeyup="searchMenu(this.value)">
-</div>
+  <!-- MENU -->
+  <div class="menu-section">
+    <div class="menu-eyebrow">Our Selection</div>
+    <div class="menu-heading">
+      <span id="menuTitle">Burgers</span>
+      <span class="menu-heading-ct" id="menuCount"></span>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
 
-<!-- CATEGORY -->
-
-<div class="cat-wrap" id="categoryBar"></div>
-
-<!-- MENU -->
-
-<div class="menu-grid" id="menu"></div>
-
-<!-- FOOTER -->
-
-<div class="footer">
-
-<div class="footer-title">📍 Find Us</div>
-
-<div style="margin-top:15px">
-
-<iframe
-src="https://www.google.com/maps?q=Gool%20Ramban%20Jammu&output=embed"
-width="100%"
-height="220"
-style="border:0"
-loading="lazy">
-</iframe>
-
-</div>
-
-<div class="footer-addr">
-
-<strong>Leo's Pride Café</strong><br>
-
-Gool Ramban<br>
-Jammu & Kashmir<br><br>
-
-📞 +91 9906036801<br>
-📞 +91 9149699936<br>
-
-</div>
-
-<div class="footer-credit">
-
-⚡ POS System Developed by
-<span>Nexora Digital</span><br>
-Deepak Verma
+  <!-- DESKTOP CART -->
+  <aside class="d-cart">
+    <div class="dc-title">Your Order</div>
+    <div id="dcList">
+      <div class="dc-empty">
+        No items selected.<br>
+        Browse the menu<br>to begin.
+      </div>
+    </div>
+    <div class="dc-footer">
+      <div class="dc-total-row">
+        <span class="dc-total-lbl">Total</span>
+        <span class="dc-total-amt">₹<span id="dTotal">0</span></span>
+      </div>
+      <button class="po-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+  </aside>
 
 </div>
 
+<!-- ══ ORNAMENT ══ -->
+<div class="ornament-row"><span class="ornament-sym">✦ ✦ ✦</span></div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="ft-crest">
+    <div class="ft-logo">
+      <img src="/images/logo.png" alt="Leo's" onerror="this.style.display='none'">
+    </div>
+    <div class="ft-name">Leo's Pride Café</div>
+    <div class="ft-italic">Fine Dining, Gool Ramban</div>
+  </div>
+  <div class="ft-info">
+    Gool Ramban, Jammu &amp; Kashmir<br>
+    <strong>📞 +91 9906036801</strong><br>
+    <strong>📞 +91 9149699936</strong>
+  </div>
+  <div class="ft-map-wrap">
+    <iframe src="https://www.google.com/maps?q=Gool+Ramban+Jammu&output=embed"
+      width="100%" height="200" style="border:0;display:block;" loading="lazy"></iframe>
+  </div>
+  <div class="ft-credit">
+    Designed &amp; Developed by <span>Aqua Decor</span><br>
+    Deepak Verma
+  </div>
+</footer>
+
+<!-- ══ MOBILE CART ══ -->
+<div id="mCartBar">
+  <div class="mcb-inner">
+    <div class="mcb-info">
+      <div class="mcb-lbl" id="mCount">0 items</div>
+      <div class="mcb-total">₹<span id="mTotal">0</span></div>
+    </div>
+    <button class="mcb-btn" onclick="placeOrder()">Place Order</button>
+  </div>
 </div>
+
+<!-- ══ TOAST ══ -->
+<div id="toast">✦ Added to order</div>
 
 <script src="/socket.io/socket.io.js"></script>
-
 <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const socket = typeof io !== 'undefined' ? io() : null;
+  let cart = [], total = 0;
+  const qtys = {};
+  const isMobile = () => window.innerWidth < 768;
 
-document.addEventListener("DOMContentLoaded",()=>{
+  const el = id => document.getElementById(id);
+  const menuGrid = el("menuGrid");
+  const catBar   = el("catBar");
+  const menuTitle= el("menuTitle");
+  const menuCount= el("menuCount");
+  const dcList   = el("dcList");
+  const mCartBar = el("mCartBar");
+  const toast    = el("toast");
 
-let cart=[]
-let total=0
-const quantities={}
+  const categories = ["Burgers","Fish","Pizzas","Momos","Coffee","Shakes","Starters","Wraps","Sandwiches","Beverages","Fries","Dessert"];
 
-const menuDiv=document.getElementById("menu")
-const categoryBar=document.getElementById("categoryBar")
+  // Build category pills
+  categories.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "cat-pill";
+    btn.textContent = cat;
+    btn.onclick = () => loadCategory(cat, btn);
+    catBar.appendChild(btn);
+  });
 
-const categories=["Burgers","Fish","Pizzas","Momos","Coffee","Shakes"]
+  async function loadCategory(cat, btn) {
+    document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    menuTitle.textContent = cat;
+    menuCount.textContent = "";
+    menuGrid.innerHTML = `<div class="loader-wrap"><div class="loader-ring"></div><div class="loader-txt">Loading</div></div>`;
+    try {
+      const res   = await fetch(`/menu/category/${cat}`);
+      const items = await res.json();
+      menuGrid.innerHTML = "";
+      menuCount.textContent = items.length ? `${items.length} items` : "";
+      if (!items.length) {
+        menuGrid.innerHTML = `<div class="empty-box">No items available<br>in this category</div>`;
+        return;
+      }
+      items.forEach((item, i) => {
+        if (!qtys[item._id]) qtys[item._id] = 1;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.animationDelay = (i * 0.045) + "s";
+        card.innerHTML = `
+          <div class="card-thumb">
+            <img src="${item.image || '/images/menu/default-food.jpg'}" alt="${item.name}"
+              onerror="this.src='/images/menu/default-food.jpg'">
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-name">${item.name}</div>
+              <div class="card-desc">${item.description || 'Prepared fresh with the finest ingredients'}</div>
+            </div>
+            <div class="card-foot">
+              <div class="card-price"><sup>₹</sup>${item.price}</div>
+              <div class="card-controls">
+                <div class="qty-row">
+                  <button class="qb minus">−</button>
+                  <span class="qn" id="qn-${item._id}">1</span>
+                  <button class="qb plus">+</button>
+                </div>
+                <button class="add-btn" id="ab-${item._id}">+</button>
+              </div>
+            </div>
+          </div>`;
+        card.querySelector(".minus").onclick = () => changeQty(item._id, -1);
+        card.querySelector(".plus").onclick  = () => changeQty(item._id, +1);
+        card.querySelector(".add-btn").onclick = () => addToCart(item);
+        menuGrid.appendChild(card);
+      });
+    } catch (e) {
+      menuGrid.innerHTML = `<div class="empty-box">Could not load menu.<br>Please try again.</div>`;
+    }
+  }
 
-categories.forEach(cat=>{
-const btn=document.createElement("button")
-btn.className="cat-btn"
-btn.innerText=cat
-btn.onclick=()=>loadCategory(cat,btn)
-categoryBar.appendChild(btn)
-})
+  function changeQty(id, v) {
+    if (!qtys[id]) qtys[id] = 1;
+    qtys[id] = Math.max(1, qtys[id] + v);
+    const el = document.getElementById(`qn-${id}`);
+    if (el) el.textContent = qtys[id];
+  }
 
-async function loadCategory(category,btn){
+  window.addToCart = function(item) {
+    const id  = item._id || item.name.replace(/\s+/g,"_").toLowerCase();
+    const qty = qtys[id] || 1;
+    const ex  = cart.find(i => i._id === id);
+    if (ex) { ex.qty += qty; } else { cart.push({ _id:id, name:item.name, price:item.price, qty }); }
+    total += item.price * qty;
+    syncUI();
+    showToast();
+    const ab = document.getElementById(`ab-${id}`);
+    if (ab) {
+      const ci = cart.find(i => i._id === id);
+      ab.textContent = ci ? ci.qty : qty;
+      ab.classList.add("added");
+    }
+  };
 
-document.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active"))
-btn.classList.add("active")
+  function syncUI() {
+    const count = cart.reduce((a, b) => a + b.qty, 0);
+    el("mTotal").textContent  = total;
+    el("dTotal").textContent  = total;
+    el("mCount").textContent  = count + (count === 1 ? " item" : " items");
+    if (isMobile()) mCartBar.style.display = count > 0 ? "block" : "none";
+    renderDCart();
+  }
 
-const res=await fetch(`/menu/category/${category}`)
-const items=await res.json()
+  function renderDCart() {
+    if (!dcList) return;
+    if (!cart.length) {
+      dcList.innerHTML = `<div class="dc-empty">No items selected.<br>Browse the menu<br>to begin.</div>`;
+      return;
+    }
+    dcList.innerHTML = cart.map((item, idx) => `
+      <div class="dci">
+        <div style="flex:1">
+          <div class="dci-name">${item.name}</div>
+          <div class="dci-ctrl">
+            <button class="dcqb" onclick="dCQty(${idx},-1)">−</button>
+            <span class="dcqty">${item.qty}</span>
+            <button class="dcqb" onclick="dCQty(${idx},+1)">+</button>
+            <button class="dc-rm" onclick="dCRm(${idx})">✕</button>
+          </div>
+        </div>
+        <div class="dci-price">₹${item.price * item.qty}</div>
+      </div>`).join("");
+  }
 
-menuDiv.innerHTML=""
+  window.dCQty = (idx, v) => {
+    if (cart[idx].qty + v < 1) { dCRm(idx); return; }
+    total += cart[idx].price * v;
+    cart[idx].qty += v;
+    syncUI();
+  };
+  window.dCRm = idx => {
+    total -= cart[idx].price * cart[idx].qty;
+    cart.splice(idx, 1);
+    syncUI();
+  };
 
-items.forEach(item=>{
+  function showToast() {
+    toast.style.display = "block";
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.style.display = "none", 1600);
+  }
 
-const card=document.createElement("div")
-card.className="menu-card"
+  window.placeOrder = async function() {
+    if (!cart.length) { alert("Your cart is empty."); return; }
+    try {
+      await fetch("/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: cart.map(i => ({ name:i.name, price:i.price, qty:i.qty })), total, paymentMode:"Cash" })
+      });
+      cart = []; total = 0;
+      document.querySelectorAll(".add-btn").forEach(b => { b.textContent = "+"; b.classList.remove("added"); });
+      syncUI();
+      alert("✅ Order placed successfully!");
+    } catch (e) {
+      alert("Failed to place order. Please try again.");
+    }
+  };
 
-card.innerHTML=`
+  window.searchMenu = function(text) {
+    const q = text.toLowerCase();
+    document.querySelectorAll(".card").forEach(c => {
+      const name = c.querySelector(".card-name")?.textContent.toLowerCase() || "";
+      c.style.display = name.includes(q) ? "flex" : "none";
+    });
+  };
 
-<img src="${item.image || '/images/menu/default-food.jpg'}">
+  if (socket) socket.on("order-updated", o => console.log("Order updated:", o.orderNumber));
 
-<div class="menu-info">
-
-<div class="menu-name">${item.name}</div>
-
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-
-<span class="menu-price">₹${item.price}</span>
-
-<button class="add-btn">+</button>
-
-</div>
-
-</div>
-`
-
-card.querySelector(".add-btn").onclick=()=>addToCart(item)
-
-menuDiv.appendChild(card)
-
-})
-
-}
-
-function addToCart(item){
-
-const existing=cart.find(i=>i.name===item.name)
-
-if(existing){
-existing.qty++
-}else{
-cart.push({...item,qty:1})
-}
-
-total+=item.price
-
-alert("Added to cart")
-
-}
-
-window.searchMenu=function(text){
-
-document.querySelectorAll(".menu-card").forEach(card=>{
-
-const name=card.querySelector(".menu-name").innerText.toLowerCase()
-
-card.style.display=name.includes(text.toLowerCase())?"block":"none"
-
-})
-
-}
-
-loadCategory("Burgers",categoryBar.querySelector(".cat-btn"))
-
-})
-
+  // Init
+  const firstPill = catBar.querySelector(".cat-pill");
+  if (firstPill) loadCategory("Burgers", firstPill);
+});
 </script>
-
 </body>
 </html>
